@@ -87,56 +87,56 @@ export default function Recognition() {
         {/* Tab Panels */}
         <div className="text-left">
           {activeTab === 'achievements' && (
-            <div className="certs-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-[fadeInUp_0.4s_ease]">
+            <div className="certs-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-[fadeInUp_0.4s_ease]">
               {achievementsData.map((ach) => (
                 <div
                   key={ach.id}
-                  className="cert-card relative overflow-hidden bg-primary border border-border-color hover:border-border-color-hover hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 rounded flex flex-col justify-between"
+                  className="cert-card relative overflow-hidden bg-primary border border-border-color hover:border-border-color-hover hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 rounded-xl flex flex-col justify-between"
                 >
                   {/* Card top gradient header */}
-                  <div className="cert-card-top h-28 relative overflow-hidden flex items-end justify-between p-6 bg-gradient-to-br from-[#1a1208] to-[#2d1f0a]">
-                    <span className="cert-prize-pill font-mono text-[9px] tracking-widest uppercase font-semibold text-accent-gold border border-accent-gold/50 px-3 py-1 bg-accent-gold/10 rounded-full z-10 flex items-center gap-1">
-                      <Trophy className="w-3 h-3 fill-accent-gold" /> {ach.prize}
+                  <div className="cert-card-top h-32 relative overflow-hidden flex items-end justify-between p-6 bg-gradient-to-br from-[#1a1208] to-[#2d1f0a]">
+                    <span className="cert-prize-pill font-mono text-xs tracking-widest uppercase font-bold text-accent-gold border border-accent-gold/50 px-4 py-1.5 bg-accent-gold/10 rounded-full z-10 flex items-center gap-1.5">
+                      <Trophy className="w-3.5 h-3.5 fill-accent-gold" /> {ach.prize}
                     </span>
-                    <div className="cert-card-emoji text-5xl absolute top-1/2 right-6 -translate-y-1/2 opacity-80 group-hover:scale-110 transition-transform duration-300">
+                    <div className="cert-card-emoji text-6xl absolute top-1/2 right-6 -translate-y-1/2 opacity-80 group-hover:scale-110 transition-transform duration-300">
                       {ach.emoji}
                     </div>
                   </div>
 
-                  <div className="cert-card-body p-6 flex-1 flex flex-col justify-between">
-                    <div className="space-y-3 mb-6">
-                      <div className="cert-card-date font-mono text-[10px] text-text-muted flex items-center gap-2">
-                        <Calendar className="w-3.5 h-3.5" />
+                  <div className="cert-card-body p-8 flex-1 flex flex-col justify-between">
+                    <div className="space-y-4 mb-8">
+                      <div className="cert-card-date font-mono text-xs text-text-muted flex items-center gap-2">
+                        <Calendar className="w-4 h-4" />
                         {ach.date}
                       </div>
-                      <h3 className="font-serif text-lg md:text-xl font-semibold text-text-primary">
+                      <h3 className="font-serif text-xl md:text-2xl font-semibold text-text-primary leading-snug">
                         {ach.title}
                       </h3>
-                      <div className="font-mono text-[10px] text-accent-gold tracking-wider uppercase font-medium">
+                      <div className="font-mono text-xs text-accent-gold tracking-wider uppercase font-bold">
                         {ach.organization}
                       </div>
-                      <p className="text-text-secondary text-xs md:text-sm leading-relaxed border-t border-border-color pt-4 mt-2">
+                      <p className="text-text-secondary text-sm md:text-base leading-relaxed border-t border-border-color pt-4 mt-2">
                         {ach.desc}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5">
+                    <div className="flex flex-wrap gap-3">
                       <a
                         href={ach.certificateUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="cert-view-btn inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider border border-accent-gold/30 hover:border-accent-gold bg-transparent text-accent-gold hover:bg-accent-gold/5 py-2 px-4 transition-all duration-300 rounded"
+                        className="cert-view-btn inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider border border-accent-gold/30 hover:border-accent-gold bg-transparent text-accent-gold hover:bg-accent-gold/5 py-3 px-5 transition-all duration-300 rounded-xl"
                       >
-                        <ExternalLink className="w-3 h-3" /> View Certificate
+                        <ExternalLink className="w-4 h-4" /> View Certificate
                       </a>
                       {ach.publicationUrl && (
                         <a
                           href={ach.publicationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="cert-view-btn inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider border border-accent-teal/35 hover:border-accent-teal bg-transparent text-accent-teal hover:bg-accent-teal/5 py-2 px-4 transition-all duration-300 rounded"
+                          className="cert-view-btn inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider border border-accent-teal/35 hover:border-accent-teal bg-transparent text-accent-teal hover:bg-accent-teal/5 py-3 px-5 transition-all duration-300 rounded-xl"
                         >
-                          <Globe className="w-3 h-3" /> View Publication
+                          <Globe className="w-4 h-4" /> View Publication
                         </a>
                       )}
                     </div>
@@ -147,7 +147,7 @@ export default function Recognition() {
           )}
 
           {activeTab === 'certifications' && (
-            <div className="certs-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-[fadeInUp_0.4s_ease]">
+            <div className="certs-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-[fadeInUp_0.4s_ease]">
               {certificationsData.map((cert) => {
                 const hasScore = typeof cert.score === 'number';
                 const circumference = 188.5; // 2 * pi * r = 2 * 3.14 * 30
@@ -157,11 +157,11 @@ export default function Recognition() {
                 return (
                   <div
                     key={cert.id}
-                    className="cert-card relative overflow-hidden bg-primary border border-border-color hover:border-border-color-hover hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 rounded flex flex-col justify-between"
+                    className="cert-card relative overflow-hidden bg-primary border border-border-color hover:border-border-color-hover hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 rounded-xl flex flex-col justify-between"
                   >
                     {/* Card top score header */}
-                    <div className="cert-card-top h-28 relative overflow-hidden flex items-end justify-between p-6 bg-gradient-to-br from-[#0e1a1e] to-[#122228]">
-                      <span className="cert-platform-tag font-mono text-[9px] tracking-widest uppercase font-semibold text-text-secondary border border-white/10 px-3 py-1 bg-white/5 rounded z-10">
+                    <div className="cert-card-top h-32 relative overflow-hidden flex items-end justify-between p-6 bg-gradient-to-br from-[#0e1a1e] to-[#122228]">
+                      <span className="cert-platform-tag font-mono text-xs tracking-widest uppercase font-bold text-text-secondary border border-white/10 px-4 py-1.5 bg-white/5 rounded-lg z-10">
                         {cert.platform}
                       </span>
 
@@ -190,17 +190,17 @@ export default function Recognition() {
                         <div className="absolute inset-0 flex flex-col items-center justify-center font-mono leading-none">
                           {hasScore ? (
                             <>
-                              <span className="text-white text-[11px] font-bold">
+                              <span className="text-white text-xs font-bold">
                                 {cert.maxScore ? `${cert.score}/${cert.maxScore}` : `${cert.score}%`}
                               </span>
-                              <span className="text-[6px] uppercase tracking-wider text-text-muted mt-0.5">
+                              <span className="text-[7px] uppercase tracking-wider text-text-muted mt-0.5">
                                 {cert.scoreLabel}
                               </span>
                             </>
                           ) : (
                             <>
                               <Shield className="w-5 h-5 text-accent-teal" style={{ color: cert.color }} />
-                              <span className="text-[6px] uppercase tracking-wider text-text-muted mt-1">
+                              <span className="text-[7px] uppercase tracking-wider text-text-muted mt-1">
                                 {cert.scoreLabel}
                               </span>
                             </>
@@ -209,19 +209,19 @@ export default function Recognition() {
                       </div>
                     </div>
 
-                    <div className="cert-card-body p-6 flex-1 flex flex-col justify-between">
-                      <div className="space-y-3 mb-6">
-                        <div className="cert-card-date font-mono text-[10px] text-text-muted flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5" />
+                    <div className="cert-card-body p-8 flex-1 flex flex-col justify-between">
+                      <div className="space-y-4 mb-8">
+                        <div className="cert-card-date font-mono text-xs text-text-muted flex items-center gap-2">
+                          <Calendar className="w-4 h-4" />
                           {cert.date}
                         </div>
-                        <h3 className="font-serif text-lg md:text-xl font-semibold text-text-primary">
+                        <h3 className="font-serif text-xl md:text-2xl font-semibold text-text-primary leading-snug">
                           {cert.title}
                         </h3>
-                        <div className="font-mono text-[10px] text-accent-gold tracking-wider uppercase font-medium">
+                        <div className="font-mono text-xs text-accent-gold tracking-wider uppercase font-bold">
                           {cert.organization}
                         </div>
-                        <p className="text-text-secondary text-xs md:text-sm leading-relaxed border-t border-border-color pt-4 mt-2">
+                        <p className="text-text-secondary text-sm md:text-base leading-relaxed border-t border-border-color pt-4 mt-2">
                           {cert.desc}
                         </p>
                       </div>
@@ -230,9 +230,9 @@ export default function Recognition() {
                         href={cert.certificateUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="cert-view-btn inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider border border-accent-gold/30 hover:border-accent-gold bg-transparent text-accent-gold hover:bg-accent-gold/5 py-2 px-4 transition-all duration-300 rounded self-start"
+                        className="cert-view-btn inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider border border-accent-gold/30 hover:border-accent-gold bg-transparent text-accent-gold hover:bg-accent-gold/5 py-3 px-5 transition-all duration-300 rounded-xl self-start"
                       >
-                        <ExternalLink className="w-3 h-3" /> View Certificate
+                        <ExternalLink className="w-4 h-4" /> View Certificate
                       </a>
                     </div>
                   </div>

@@ -36,15 +36,15 @@ export default function Experience() {
         </h2>
         <div className="w-12 h-[1px] bg-accent-gold opacity-50 mb-12" />
 
-        <div className="space-y-6">
+        <div className="space-y-8">
           {experienceData.map((exp, idx) => (
             <div
               key={exp.id}
-              className={`exp-card border border-border-color p-8 rounded bg-tertiary relative overflow-hidden group hover:border-border-color-hover hover:translate-x-1.5 transition-all duration-300 text-left`}
+              className={`exp-card border border-border-color p-8 md:p-10 rounded-xl bg-tertiary relative overflow-hidden group hover:border-border-color-hover hover:translate-x-1.5 transition-all duration-300 text-left`}
             >
               {/* Highlight bar inside card depending on card index */}
               <div
-                className={`absolute top-0 left-0 w-[3px] h-0 group-hover:h-full transition-all duration-500 ${
+                className={`absolute top-0 left-0 w-[4px] h-0 group-hover:h-full transition-all duration-500 ${
                   idx === 0
                     ? 'bg-gradient-to-b from-accent-gold to-transparent'
                     : idx === 1
@@ -54,23 +54,23 @@ export default function Experience() {
               />
 
               <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-6">
-                <div className="space-y-1">
-                  <h3 className="font-serif text-xl md:text-2xl font-semibold text-text-primary">
+                <div className="space-y-1.5">
+                  <h3 className="font-serif text-2xl md:text-3xl font-semibold text-text-primary">
                     {exp.role}
                   </h3>
-                  <div className={`font-mono text-xs tracking-wider uppercase font-medium ${
+                  <div className={`font-mono text-sm tracking-wider uppercase font-bold ${
                     idx === 0 ? 'text-accent-gold' : idx === 1 ? 'text-accent-purple' : 'text-accent-teal'
                   }`}>
                     {exp.company}
                   </div>
                 </div>
 
-                <div className="flex flex-col md:items-end gap-2 text-left md:text-right">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-text-muted">
-                    <Calendar className="w-3.5 h-3.5" />
+                <div className="flex flex-col md:items-end gap-2.5 text-left md:text-right">
+                  <div className="flex items-center gap-1.5 font-mono text-xs md:text-sm text-text-muted">
+                    <Calendar className="w-4 h-4" />
                     {exp.duration}
                   </div>
-                  <div className={`inline-flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase border px-3 py-1 rounded ${getBadgeClass(exp.badgeType)}`}>
+                  <div className={`inline-flex items-center gap-1.5 font-mono text-xs tracking-wider uppercase border px-3.5 py-1.5 rounded-lg ${getBadgeClass(exp.badgeType)}`}>
                     {getBadgeIcon(exp.badgeType)}
                     {exp.badgeText}
                   </div>
@@ -81,11 +81,11 @@ export default function Experience() {
                 {exp.desc}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-2.5 mb-8">
                 {exp.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="font-mono text-[10px] border border-border-color px-2.5 py-1 rounded text-text-muted hover:border-accent-gold hover:text-accent-gold transition-colors duration-200"
+                    className="font-mono text-xs border border-border-color px-3.5 py-1.5 rounded-lg text-text-muted hover:border-accent-gold hover:text-accent-gold transition-colors duration-200"
                   >
                     {skill}
                   </span>
@@ -96,7 +96,7 @@ export default function Experience() {
                 href={exp.certificateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider border px-5 py-2.5 rounded transition-all duration-300 hover:-translate-y-0.5 ${
+                className={`inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider border px-6 py-3.5 rounded-xl transition-all duration-300 hover:-translate-y-0.5 ${
                   idx === 0
                     ? 'text-accent-gold border-accent-gold/45 hover:bg-accent-gold/10 hover:border-accent-gold'
                     : idx === 1
@@ -104,7 +104,7 @@ export default function Experience() {
                     : 'text-accent-teal border-accent-teal/45 hover:bg-accent-teal/10 hover:border-accent-teal'
                 }`}
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-4 h-4" />
                 View Certificate
               </a>
             </div>

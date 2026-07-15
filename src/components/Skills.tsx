@@ -50,25 +50,25 @@ export default function Skills() {
             return (
               <div
                 key={idx}
-                className="skill-category border border-border-color p-8 rounded bg-tertiary hover:border-border-color-hover hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 text-left flex flex-col justify-between"
+                className="skill-category border border-border-color p-8 md:p-10 rounded-xl bg-tertiary hover:border-border-color-hover hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 text-left flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-3xl mb-4 block">{category.icon}</span>
-                  <h3 className={`font-mono text-xs font-semibold tracking-widest uppercase mb-1 ${colorClass}`}>
+                  <span className="text-4xl mb-4 block">{category.icon}</span>
+                  <h3 className={`font-mono text-sm font-bold tracking-widest uppercase mb-1.5 ${colorClass}`}>
                     {category.title}
                   </h3>
-                  <p className="font-mono text-[10px] text-text-muted mb-6 pb-4 border-b border-border-color leading-relaxed">
+                  <p className="font-mono text-xs text-text-muted mb-6 pb-4 border-b border-border-color leading-relaxed">
                     {category.desc}
                   </p>
 
                   <div className="space-y-4">
                     {category.skills.map((skill) => (
-                      <div key={skill.name} className="space-y-1.5">
-                        <div className="flex justify-between items-center font-mono text-[10px] tracking-wide text-text-secondary">
+                      <div key={skill.name} className="space-y-2">
+                        <div className="flex justify-between items-center font-mono text-xs tracking-wide text-text-secondary">
                           <span>{skill.name}</span>
-                          <span>{skill.progress}%</span>
+                          <span className="font-semibold">{skill.progress}%</span>
                         </div>
-                        <div className="h-2 bg-primary border border-border-color overflow-hidden rounded-full">
+                        <div className="h-2.5 bg-primary border border-border-color overflow-hidden rounded-full">
                           <div
                             className={`h-full rounded-full transition-all duration-[1.2s] ease-custom ${gradientClass}`}
                             style={{ width: isVisible ? `${skill.progress}%` : '0%' }}

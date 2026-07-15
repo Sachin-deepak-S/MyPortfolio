@@ -63,11 +63,11 @@ export default function Projects({ onOpenProjectDetails }: ProjectsProps) {
         <div className="w-12 h-[1px] bg-accent-gold opacity-50 mb-12" />
 
         {/* Search Input */}
-        <div className="project-search-wrap relative mb-6">
-          <Search className="project-search-icon absolute left-4 top-1/2 -translate-y-1/2 text-text-muted w-4 h-4 pointer-events-none" />
+        <div className="project-search-wrap relative mb-8">
+          <Search className="project-search-icon absolute left-5 top-1/2 -translate-y-1/2 text-text-muted w-5 h-5 pointer-events-none" />
           <input
             type="text"
-            className="project-search w-full bg-primary border border-border-color text-text-primary pl-12 pr-4 py-3.5 font-mono text-xs tracking-wide rounded outline-none focus:border-accent-gold transition-colors duration-300"
+            className="project-search w-full bg-primary border border-border-color text-text-primary pl-14 pr-5 py-4.5 font-mono text-sm tracking-wide rounded-xl outline-none focus:border-accent-gold transition-colors duration-300"
             placeholder="Search projects by name or technology… e.g. Java, FastAPI, AI, IoT"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -75,7 +75,7 @@ export default function Projects({ onOpenProjectDetails }: ProjectsProps) {
         </div>
 
         {/* Filter buttons */}
-        <div className="project-filters flex flex-wrap gap-2 mb-10">
+        <div className="project-filters flex flex-wrap gap-2.5 mb-12">
           {filters.map((f) => (
             <button
               key={f.key}
@@ -83,7 +83,7 @@ export default function Projects({ onOpenProjectDetails }: ProjectsProps) {
                 setActiveFilter(f.key);
                 setExpanded(false);
               }}
-              className={`font-mono text-[10px] md:text-xs uppercase tracking-wider px-5 py-2.5 border rounded cursor-pointer transition-all duration-300 ${
+              className={`font-mono text-xs uppercase tracking-wider px-6 py-3 border rounded-xl cursor-pointer transition-all duration-300 ${
                 activeFilter === f.key
                   ? 'border-accent-gold text-[#090d16] bg-accent-gold font-semibold shadow-sm'
                   : 'border-border-color text-text-secondary hover:border-accent-gold hover:text-accent-gold'
@@ -95,22 +95,22 @@ export default function Projects({ onOpenProjectDetails }: ProjectsProps) {
         </div>
 
         {/* Projects Grid */}
-        <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="projects-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {displayedProjects.map((p) => {
             const tcColorClass = getTypeColorClass(p.category);
             return (
               <div
                 key={p.id}
-                className="project-card border border-border-color overflow-hidden rounded bg-primary relative flex flex-col hover:border-border-color-hover hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 text-left"
+                className="project-card border border-border-color overflow-hidden rounded-xl bg-primary relative flex flex-col hover:border-border-color-hover hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 text-left"
               >
                 {/* Image Mock Container */}
-                <div className="project-image h-48 overflow-hidden relative flex items-center justify-center bg-black/10">
-                  <div className={`project-mock w-full h-full p-6 flex flex-col items-center justify-center gap-4 transition-transform duration-500 hover:scale-105 ${p.bgClass}`}>
-                    <div className="project-icon-wrapper w-[72px] h-[72px] flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:scale-110 transition-transform duration-300 hover:border-accent-gold/40 hover:bg-accent-gold/5 text-accent-gold">
-                      <ProjectIcon iconName={p.iconName} className="w-10 h-10" />
+                <div className="project-image h-52 overflow-hidden relative flex items-center justify-center bg-black/10">
+                  <div className={`project-mock w-full h-full p-8 flex flex-col items-center justify-center gap-4 transition-transform duration-500 hover:scale-105 ${p.bgClass}`}>
+                    <div className="project-icon-wrapper w-[80px] h-[80px] flex items-center justify-center bg-white/5 border border-white/10 rounded-xl hover:scale-110 transition-transform duration-300 hover:border-accent-gold/40 hover:bg-accent-gold/5 text-accent-gold">
+                      <ProjectIcon iconName={p.iconName} className="w-12 h-12" />
                     </div>
                     {p.live && (
-                      <span className="mock-badge font-mono text-[8px] tracking-wider uppercase font-semibold text-accent-teal bg-accent-teal/10 border border-accent-teal/20 px-2.5 py-0.5 rounded-full absolute top-3 right-3">
+                      <span className="mock-badge font-mono text-[10px] tracking-wider uppercase font-semibold text-accent-teal bg-accent-teal/10 border border-accent-teal/20 px-3 py-1 rounded-full absolute top-4 right-4">
                         ● LIVE
                       </span>
                     )}
@@ -118,53 +118,53 @@ export default function Projects({ onOpenProjectDetails }: ProjectsProps) {
                 </div>
 
                 {/* Project Info */}
-                <div className="project-info p-6 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2 mb-4">
-                    <div className={`font-mono text-[10px] uppercase tracking-wider ${tcColorClass}`}>
+                <div className="project-info p-8 flex-1 flex flex-col justify-between">
+                  <div className="space-y-3 mb-6">
+                    <div className={`font-mono text-xs uppercase tracking-wider ${tcColorClass}`}>
                       {p.type}
                     </div>
-                    <h3 className="font-serif text-lg md:text-xl font-semibold text-text-primary">
+                    <h3 className="font-serif text-xl md:text-2xl font-semibold text-text-primary">
                       {p.title}
                     </h3>
-                    <p className="text-text-secondary text-xs md:text-sm leading-relaxed">
-                      {p.desc.length > 100 ? `${p.desc.substring(0, 100)}…` : p.desc}
+                    <p className="text-text-secondary text-sm md:text-base leading-relaxed">
+                      {p.desc.length > 120 ? `${p.desc.substring(0, 120)}…` : p.desc}
                     </p>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {p.tags.slice(0, 3).map((t) => (
-                        <span key={t} className="font-mono text-[9px] border border-border-color px-2 py-0.5 rounded text-text-muted">
+                        <span key={t} className="font-mono text-xs border border-border-color px-3 py-1 rounded-lg text-text-muted">
                           {t}
                         </span>
                       ))}
                     </div>
 
                     {/* Actions */}
-                    <div className="flex flex-wrap gap-2 pt-4 border-t border-border-color">
+                    <div className="flex flex-wrap gap-2.5 pt-5 border-t border-border-color">
                       <button
                         onClick={() => onOpenProjectDetails(p)}
-                        className="project-link inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider border border-accent-gold/30 hover:border-accent-gold bg-transparent text-accent-gold hover:bg-accent-gold hover:text-black py-2 px-3.5 transition-all duration-300 rounded cursor-pointer"
+                        className="project-link inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider border border-accent-gold/30 hover:border-accent-gold bg-transparent text-accent-gold hover:bg-accent-gold hover:text-black py-2.5 px-4.5 transition-all duration-300 rounded-xl cursor-pointer"
                       >
-                        <ZoomIn className="w-3 h-3" /> Details
+                        <ZoomIn className="w-3.5 h-3.5" /> Details
                       </button>
                       <a
                         href={p.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="project-link inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider border border-border-color hover:border-accent-gold bg-transparent text-text-secondary hover:text-accent-gold py-2 px-3.5 transition-all duration-300 rounded"
+                        className="project-link inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider border border-border-color hover:border-accent-gold bg-transparent text-text-secondary hover:text-accent-gold py-2.5 px-4.5 transition-all duration-300 rounded-xl"
                       >
-                        <Github className="w-3 h-3" /> GitHub
+                        <Github className="w-3.5 h-3.5" /> GitHub
                       </a>
                       {p.live && (
                         <a
                           href={p.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="project-link inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider border border-border-color hover:border-accent-gold bg-transparent text-text-secondary hover:text-accent-gold py-2 px-3.5 transition-all duration-300 rounded"
+                          className="project-link inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider border border-border-color hover:border-accent-gold bg-transparent text-text-secondary hover:text-accent-gold py-2.5 px-4.5 transition-all duration-300 rounded-xl"
                         >
-                          <ExternalLink className="w-3 h-3" /> Live
+                          <ExternalLink className="w-3.5 h-3.5" /> Live
                         </a>
                       )}
                     </div>
