@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-gold-light: var(--accent-gold-light);
+  --color-accent-gold-dark: var(--accent-gold-dark);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-teal: var(--accent-teal);
+  
+  --color-primary: var(--bg-primary);
+  --color-secondary: var(--bg-secondary);
+  --color-tertiary: var(--bg-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-color: var(--border-color);
+  --color-border-color-hover: var(--border-color-hover);
+  
+  --ease-custom: cubic-bezier(.22,.61,.36,1);
+}
+
+/* ===================== CSS VARIABLE DEFS & THEMES ===================== */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #ffffff;
+  --bg-primary-rgb: 248,250,252;
+  --bg-secondary-rgb: 241,245,249;
+  --bg-tertiary-rgb: 255,255,255;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-gold: #b45309;
+  --accent-gold-light: #fef3c7;
+  --accent-gold-dark: #78350f;
+  --accent-purple: #6366f1;
+  --accent-teal: #0d9488;
+  --border-color: #e2e8f0;
+  --border-color-hover: #94a3b8;
+  --shadow-color: rgba(15, 23, 42, 0.04);
+  --nav-bg: rgba(248, 250, 252, 0.92);
+  --card-bg: #ffffff;
+  --gradient-1: linear-gradient(135deg, #ffffff, #f8fafc);
+  --gradient-2: linear-gradient(135deg, #ffffff, #f1f5f9);
+  --gradient-3: linear-gradient(135deg, #ffffff, #f0fdf4);
+  --gradient-4: linear-gradient(135deg, #ffffff, #fef2f2);
+  --gradient-5: linear-gradient(135deg, #ffffff, #e0f2fe);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #090d16;
+  --bg-secondary: #090d16;
+  --bg-tertiary: #0f172a;
+  --bg-primary-rgb: 9,13,22;
+  --bg-secondary-rgb: 9,13,22;
+  --bg-tertiary-rgb: 15,23,42;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-gold: #f59e0b;
+  --accent-gold-light: rgba(245, 158, 11, 0.12);
+  --accent-gold-dark: #d97706;
+  --accent-purple: #818cf8;
+  --accent-teal: #2dd4bf;
+  --border-color: #1e293b;
+  --border-color-hover: #334155;
+  --shadow-color: rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(9, 13, 22, 0.92);
+  --card-bg: #0f172a;
+  --gradient-1: linear-gradient(135deg, #0f172a, #1e293b);
+  --gradient-2: linear-gradient(135deg, #0f172a, #1b2535);
+  --gradient-3: linear-gradient(135deg, #0f172a, #062f27);
+  --gradient-4: linear-gradient(135deg, #0f172a, #3c0c1b);
+  --gradient-5: linear-gradient(135deg, #0f172a, #0b2545);
+}
+
+html {
+  scroll-behavior: auto;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color .3s, color .3s;
+}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-gold);
+  border-radius: 2px;
+}
+
+/* ===================== CANVAS BACKGROUND ===================== */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+  opacity: 0.92;
+  transition: opacity 0.4s ease;
+}
+@media (max-width: 768px) {
+  #bg-canvas {
+    opacity: 0.45;
+  }
+}
+
+/* ===================== CUSTOM STYLING & LAYERED EFFECTS ===================== */
+section, footer, nav, .project-modal {
+  position: relative;
+  z-index: 2;
+}
+
+section, footer {
+  background: rgba(var(--bg-secondary-rgb), 0.88);
+  backdrop-filter: blur(2px);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+[data-theme="light"] section, [data-theme="light"] footer {
+  background: rgba(var(--bg-secondary-rgb), 0.92);
+}
+
+.hero, .education, .profile-badge, .stat-card, .edu-stat, .timeline-content, .exp-card, .skill-category, .project-card, .cert-card, .oss-card, .blog-card, .contact-link .contact-icon, .form-input, .form-textarea {
+  background: rgba(var(--bg-tertiary-rgb), 0.85);
+  backdrop-filter: blur(2px);
+}
+
+/* ===================== MOCK BACKGROUNDS ===================== */
+.mock-bg-1 { background: var(--gradient-1); }
+.mock-bg-2 { background: var(--gradient-2); }
+.mock-bg-3 { background: var(--gradient-3); }
+.mock-bg-4 { background: var(--gradient-4); }
+.mock-bg-5 { background: var(--gradient-5); }
+
+
+
+/* ===================== RIPPLE EFFECT ===================== */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple .6s linear;
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ===================== PULSE & ANIMATIONS ===================== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.95); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+
+/* Custom indicator lines and dividers */
+.divider-line {
+  position: relative;
+  height: 1px;
+  background: var(--accent-gold);
+  opacity: .5;
+  width: 0;
+  transform-origin: left center;
+  transition: width 0.75s var(--ease-custom);
+}
+.divider-line.visible {
+  width: 90px;
+}
+
+/* Clean Minimalism Card Transitions & Styling overrides */
+.project-card, .cert-card, .blog-card, .stat-card, .edu-stat, .timeline-content, .exp-card, .skill-category, .oss-card {
+  transition: transform 0.3s var(--ease-custom), border-color 0.3s ease, box-shadow 0.3s ease !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--card-bg) !important;
+  box-shadow: 0 1px 3px var(--shadow-color) !important;
+}
+
+.project-card:hover, .cert-card:hover, .blog-card:hover, .stat-card:hover, .edu-stat:hover, .exp-card:hover, .skill-category:hover, .oss-card:hover {
+  border-color: var(--border-color-hover) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 24px var(--shadow-color) !important;
+}
+
+
+
+/* Font weight classes mapping */
+.font-serif-cormorant {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Typed cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typed-cursor {
+  animation: blink 0.7s infinite;
+}
+
+/* Custom section headers with clean line layout pattern from Design HTML */
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+  margin-left: 12px;
+}
+
+/* Style active button states to be monochrome and solid */
+button, .btn {
+  border-radius: 6px !important;
+}
+
+.skill-pill {
+  font-size: 12px;
+  padding: 6px 12px;
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  border-radius: 20px;
+  font-weight: 500;
+}
