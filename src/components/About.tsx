@@ -7,8 +7,8 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="about py-24 px-6 md:px-12 lg:px-20 border-b border-border-color">
-      <div className="max-w-7xl mx-auto">
+    <section id="about" className="about min-h-screen py-24 px-6 md:px-12 lg:px-20 border-b border-border-color flex items-center">
+      <div className="max-w-7xl mx-auto w-full">
         <div className="font-mono text-xs text-accent-gold tracking-[0.2em] uppercase mb-3 flex items-center gap-3">
           <div className="w-8 h-[1px] bg-accent-gold" />
           01 — About

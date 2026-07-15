@@ -28,9 +28,9 @@ export default function App() {
   const [darkTheme, setDarkTheme] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const localTheme = localStorage.getItem('theme');
-      return localTheme ? localTheme === 'dark' : false; // Default is Light Mode (false)
+      return localTheme ? localTheme === 'dark' : true; // Default is Dark Mode (true)
     }
-    return false;
+    return true;
   });
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
@@ -42,7 +42,7 @@ export default function App() {
   // Init Theme
   useEffect(() => {
     const localTheme = localStorage.getItem('theme');
-    const isDark = localTheme ? localTheme === 'dark' : false; // Default is Light Mode (false)
+    const isDark = localTheme ? localTheme === 'dark' : true; // Default is Dark Mode (true)
     setDarkTheme(isDark);
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   }, []);
