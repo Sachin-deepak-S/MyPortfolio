@@ -66,11 +66,15 @@ Then open the local URL shown in the terminal.
 
 
 ## Build for Production
-
+```bash
 npm run build
-Preview Production Build
+```
+## Preview Production Build
+
+```bash
 npm run preview
 Customization
+```
 
 You can update this portfolio by editing:
 ```bash
@@ -82,16 +86,15 @@ Deployment
 
 ## This project can be deployed easily on:
 
-GitHub Pages
-Netlify
-Vercel
-Purpose
+- GitHub Pages
+- Netlify
+- Vercel
 
+## Purpose
 This portfolio is meant to reflect my growth as a developer and present my work in a clean, professional, and easy-to-navigate format.
-
 
 ## Contact
 GitHub: Sachin-deepak-S
-License
 
+## License
 This project is open for personal use and reference unless otherwise stated.
