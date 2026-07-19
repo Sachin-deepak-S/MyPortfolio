@@ -56,7 +56,13 @@ Installation
 
 ```bash
 git clone https://github.com/Sachin-deepak-S/MyPortfolio.git
+```
+
+```bash
 cd MyPortfolio
+```
+
+```bash
 npm install
 Run Locally
 npm run dev
