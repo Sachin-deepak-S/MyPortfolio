@@ -43,7 +43,8 @@ MyPortfolio/
 └── README.md
 ```
 
-Getting Started
+
+## Getting Started
 
 Prerequisites
 ```bash
@@ -63,7 +64,9 @@ npm run dev
 
 Then open the local URL shown in the terminal.
 
-Build for Production
+
+## Build for Production
+
 npm run build
 Preview Production Build
 npm run preview
@@ -76,7 +79,8 @@ assets/ for images and icons
 index.html for title and metadata
 Deployment
 ```
-This project can be deployed easily on:
+
+## This project can be deployed easily on:
 
 GitHub Pages
 Netlify
@@ -85,7 +89,8 @@ Purpose
 
 This portfolio is meant to reflect my growth as a developer and present my work in a clean, professional, and easy-to-navigate format.
 
-Contact
+
+## Contact
 GitHub: Sachin-deepak-S
 License
 
